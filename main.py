@@ -1,5 +1,7 @@
 import requests
 from datetime import datetime
+from Display.avatar import download_avatar
+
 
 username = input("Enter the username of user: ")
 url = f"https://api.github.com/users/{username}"
@@ -14,6 +16,8 @@ try:
 
     # Parse the JSON response into a Python dictionary
     data = response.json()
+
+    avatar_path = download_avatar(data["avatar_url"])
     # print(data)
     print("===================================\n")
     print("           Github profile           \n")
