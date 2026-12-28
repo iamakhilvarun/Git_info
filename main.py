@@ -1,7 +1,7 @@
 import requests
 from datetime import datetime
 from Display.avatar import download_avatar
-
+from ascii.ascii_converter import image_to_ascii
 
 username = input("Enter the username of user: ")
 url = f"https://api.github.com/users/{username}"
@@ -18,10 +18,13 @@ try:
     data = response.json()
 
     avatar_path = download_avatar(data["avatar_url"])
+    art = image_to_ascii(avatar_path, new_width=40)
+
     # print(data)
     print("===================================\n")
     print("           Github profile           \n")
     print("===================================\n")
+    print(art+"\n")
     print("Username: " + username)
     print(f"Name: {data.get('name') or 'Not available'}")
     print("Bio: " + data.get("bio", "Not available"))
